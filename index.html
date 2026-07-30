@@ -435,8 +435,8 @@
             
             <!-- Header Mobile -->
             <header class="md:hidden bg-blue-800 dark:bg-[#161925] text-white p-6 pb-6 rounded-b-3xl shadow-md z-10 relative flex-none border-b border-transparent dark:border-gray-800">
-                <h1 class="text-2xl font-bold text-center tracking-wide text-white dark:text-gray-100">Dashboard</h1>
-                <p class="text-blue-200 dark:text-cyan-400 text-center text-sm mt-1 font-medium">Analytics & Faturamento</p>
+                <h1 class="text-2xl font-bold text-center tracking-wide text-white dark:text-gray-100">Histórico</h1>
+                <p class="text-blue-200 dark:text-cyan-400 text-center text-sm mt-1 font-medium">Lista de transações</p>
             </header>
 
             <div class="p-4 py-6 md:p-8 flex-1 w-full max-w-7xl mx-auto flex flex-col overflow-y-auto no-scrollbar">
@@ -444,19 +444,86 @@
                 <!-- Título Desktop e Filtro -->
                 <div class="flex flex-col md:flex-row md:justify-between md:items-end mb-6 md:mb-8 gap-4">
                     <div class="hidden md:block">
-                        <h1 class="text-3xl font-bold text-gray-800 dark:text-white tracking-tight">Painel de Vendas</h1>
-                        <p class="text-gray-500 dark:text-gray-400 mt-1">Visão geral de performance e métricas.</p>
+                        <h1 class="text-3xl font-bold text-gray-800 dark:text-white tracking-tight">Histórico de Vendas</h1>
+                        <p class="text-gray-500 dark:text-gray-400 mt-1">Registros das vendas efetuadas no dia.</p>
                     </div>
 
                     <!-- Filtro de Data -->
                     <div class="bg-white dark:bg-[#161925] p-4 md:p-3 rounded-2xl md:rounded-xl shadow-sm md:shadow-lg border border-gray-200 dark:border-gray-800 flex items-center justify-between md:justify-end gap-4 min-w-[250px]">
                         <label for="dataFiltro" class="font-semibold text-gray-700 dark:text-gray-300 text-sm md:text-base">Data:</label>
-                        <input type="date" id="dataFiltro" onchange="window.mudarDataFiltro()" class="bg-gray-50 dark:bg-[#0f111a] border border-gray-200 dark:border-gray-700 text-gray-800 dark:text-cyan-400 text-sm md:text-base rounded-lg focus:ring-blue-500 dark:focus:ring-cyan-500 focus:border-blue-500 dark:focus:border-cyan-500 block p-2 md:p-2.5 flex-1 outline-none transition-colors" style="color-scheme: light dark;">
+                        <input type="date" id="dataFiltro" onchange="window.mudarDataFiltro('dashboard')" class="bg-gray-50 dark:bg-[#0f111a] border border-gray-200 dark:border-gray-700 text-gray-800 dark:text-cyan-400 text-sm md:text-base rounded-lg focus:ring-blue-500 dark:focus:ring-cyan-500 focus:border-blue-500 dark:focus:border-cyan-500 block p-2 md:p-2.5 flex-1 outline-none transition-colors" style="color-scheme: light dark;">
                     </div>
                 </div>
 
-                <!-- Resumo em Cards -->
-                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 mb-8">
+                <!-- Área Inferior: Lista de Vendas e Ações -->
+                <div class="flex flex-col lg:flex-row gap-6 md:gap-8 flex-1 min-h-0">
+                    
+                    <!-- Lista de Vendas -->
+                    <div class="flex-1 bg-white dark:bg-[#161925] border border-gray-200 dark:border-gray-800 rounded-3xl p-6 shadow-sm md:shadow-lg min-h-[300px] flex flex-col">
+                        <div class="flex justify-between items-center mb-6 border-b border-gray-100 dark:border-gray-800 pb-3">
+                            <h3 class="font-bold text-gray-800 dark:text-gray-200 text-lg">Vendas Registradas</h3>
+                            <span class="bg-gray-100 dark:bg-[#0f111a] text-gray-600 dark:text-gray-400 text-xs px-3 py-1.5 rounded-lg border border-gray-200 dark:border-gray-800">Recentes</span>
+                        </div>
+                        <div id="listaVendasDashboard" class="flex flex-col gap-3 overflow-y-auto pr-2 flex-1 min-h-0" style="max-height: 100%;">
+                            <!-- Carregando via JS -->
+                        </div>
+                    </div>
+
+                    <!-- Sidebar Direita: Risco -->
+                    <div class="w-full lg:w-80 flex flex-col gap-4">
+                        <!-- Área de Risco -->
+                        <div class="bg-red-50 dark:bg-[#1a151b] rounded-3xl p-6 border border-red-100 dark:border-red-900/30 shadow-sm dark:shadow-lg h-fit">
+                            <h3 class="font-bold text-red-600 dark:text-red-400 text-sm mb-1 flex items-center gap-2">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd" /></svg>
+                                Área de Risco
+                            </h3>
+                            <p class="text-red-500 dark:text-red-300/60 text-xs mb-5">Apaga todos os registros salvos neste dispositivo.</p>
+                            <button onclick="window.limparTodasAsVendas()" class="w-full bg-white dark:bg-[#161925] text-red-600 dark:text-red-400 border border-red-200 dark:border-red-900/50 hover:bg-red-50 dark:hover:bg-red-900/20 hover:border-red-300 dark:hover:border-red-500/50 font-bold py-3 px-4 rounded-xl text-sm transition-all shadow-sm active:scale-95 flex items-center justify-center gap-2">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+                                Zerar Sistema
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ============================================== -->
+        <!-- TELA 3: PAINEL ADMINISTRATIVO SECRETO          -->
+        <!-- Acesso: Ctrl + A ou Command + A                -->
+        <!-- ============================================== -->
+        <div id="tela-admin" class="fade-in hidden fixed inset-0 z-[100] bg-gray-100 dark:bg-[#0f111a] flex-col overflow-y-auto transition-colors duration-300 backdrop-blur-md">
+            
+            <!-- Header do Admin -->
+            <div class="bg-gray-900 dark:bg-[#161925] border-b border-purple-900/30 text-white p-5 md:px-10 flex flex-col md:flex-row justify-between md:items-center sticky top-0 z-20 shadow-2xl gap-4">
+                <div>
+                    <h1 class="text-2xl font-black text-purple-400 tracking-widest uppercase flex items-center gap-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>
+                        Painel Admin
+                    </h1>
+                    <p class="text-gray-400 text-xs md:text-sm font-medium mt-1">Acesso Restrito - Analytics Financeiro & Exportação</p>
+                </div>
+                <div class="flex items-center justify-between md:justify-end gap-3 w-full md:w-auto">
+                    <!-- Filtro Sincronizado do Admin -->
+                    <div class="bg-gray-800 dark:bg-[#0f111a] p-2.5 rounded-xl border border-gray-700 dark:border-gray-800 flex items-center gap-3">
+                        <label class="text-xs font-semibold text-gray-400 uppercase tracking-wider hidden md:block">Ref. Data:</label>
+                        <input type="date" id="dataFiltroAdmin" onchange="window.mudarDataFiltro('admin')" class="bg-transparent text-purple-400 font-bold text-sm border-none focus:ring-0 outline-none block p-0" style="color-scheme: dark;">
+                    </div>
+                    <!-- Botão Fechar -->
+                    <button onclick="window.fecharAdmin()" class="bg-red-600 hover:bg-red-500 text-white font-bold py-2.5 px-4 md:px-6 rounded-xl transition-all shadow-lg active:scale-95 flex items-center gap-2 text-sm md:text-base border border-red-500">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd" /></svg>
+                        Sair do Admin
+                    </button>
+                </div>
+            </div>
+
+            <!-- Corpo do Painel Admin -->
+            <div class="p-4 md:p-10 max-w-[1400px] mx-auto w-full flex flex-col gap-6 md:gap-8 pb-20">
+                
+                <!-- Resumo em Cards (Movidos para o Admin) -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
                     <!-- Faturamento -->
                     <div class="bg-blue-600 dark:bg-gradient-to-br dark:from-[#1c2033] dark:to-[#161925] text-white p-5 md:p-6 rounded-2xl md:rounded-3xl shadow-md md:shadow-lg border border-transparent dark:border-gray-800 relative overflow-hidden">
                         <div class="hidden dark:block absolute top-0 right-0 w-16 h-16 bg-cyan-500 opacity-10 rounded-bl-full blur-2xl"></div>
@@ -493,69 +560,37 @@
                     </div>
                 </div>
 
-                <!-- Gráficos Principais -->
-                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 md:gap-8 mb-8">
-                    
+                <!-- Gráficos Principais (Movidos para o Admin) -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 md:gap-8">
                     <!-- Gráfico Line -->
                     <div class="lg:col-span-2 bg-white dark:bg-[#161925] border border-gray-200 dark:border-gray-800 rounded-3xl p-6 shadow-sm md:shadow-lg">
                         <h3 class="font-bold text-gray-700 dark:text-gray-200 text-sm md:text-base uppercase tracking-wider mb-4 border-b border-gray-100 dark:border-gray-800 pb-3">Evolução do Faturamento (Hora)</h3>
-                        <div class="relative h-56 md:h-72 w-full">
+                        <div class="relative h-64 md:h-80 w-full">
                             <canvas id="vendasChart"></canvas>
                         </div>
                     </div>
 
-                    <!-- Gráfico Doughnut -->
-                    <div class="bg-white dark:bg-[#161925] border border-gray-200 dark:border-gray-800 rounded-3xl p-6 shadow-sm md:shadow-lg flex flex-col">
-                        <h3 class="font-bold text-gray-700 dark:text-gray-200 text-sm md:text-base uppercase tracking-wider mb-4 border-b border-gray-100 dark:border-gray-800 pb-3">Mix de Pagamentos</h3>
-                        <div class="relative flex-1 w-full flex items-center justify-center min-h-[200px]">
-                            <canvas id="pagamentosChart"></canvas>
+                    <div class="flex flex-col gap-6 md:gap-8">
+                        <!-- Gráfico Doughnut -->
+                        <div class="bg-white dark:bg-[#161925] border border-gray-200 dark:border-gray-800 rounded-3xl p-6 shadow-sm md:shadow-lg flex flex-col flex-1">
+                            <h3 class="font-bold text-gray-700 dark:text-gray-200 text-sm md:text-base uppercase tracking-wider mb-4 border-b border-gray-100 dark:border-gray-800 pb-3">Mix de Pagamentos</h3>
+                            <div class="relative flex-1 w-full flex items-center justify-center min-h-[220px]">
+                                <canvas id="pagamentosChart"></canvas>
+                            </div>
                         </div>
-                    </div>
 
-                </div>
-
-                <!-- Área Inferior: Lista de Vendas e Ações -->
-                <div class="flex flex-col lg:flex-row gap-6 md:gap-8">
-                    
-                    <!-- Lista de Vendas -->
-                    <div class="flex-1 bg-white dark:bg-[#161925] border border-gray-200 dark:border-gray-800 rounded-3xl p-6 shadow-sm md:shadow-lg min-h-[300px] flex flex-col">
-                        <div class="flex justify-between items-center mb-6 border-b border-gray-100 dark:border-gray-800 pb-3">
-                            <h3 class="font-bold text-gray-800 dark:text-gray-200 text-lg">Vendas Registradas</h3>
-                            <span class="bg-gray-100 dark:bg-[#0f111a] text-gray-600 dark:text-gray-400 text-xs px-3 py-1.5 rounded-lg border border-gray-200 dark:border-gray-800">Recentes</span>
-                        </div>
-                        <div id="listaVendasDashboard" class="flex flex-col gap-3 overflow-y-auto pr-2 flex-1 min-h-0" style="max-height: 500px;">
-                            <!-- Carregando via JS -->
-                        </div>
-                    </div>
-
-                    <!-- Sidebar Direita: Fechamento -->
-                    <div class="w-full lg:w-80 flex flex-col gap-4">
+                        <!-- Exportação da Planilha (Movida para o Admin) -->
                         <div class="bg-blue-600 dark:bg-gradient-to-b dark:from-[#1c2033] dark:to-[#161925] rounded-3xl p-6 text-white shadow-lg border border-transparent dark:border-gray-800">
-                            <h3 class="font-bold text-lg mb-1 text-white dark:text-cyan-400">Exportação</h3>
-                            <p class="text-blue-100 dark:text-gray-400 text-sm mb-6 border-b border-blue-500 dark:border-gray-800 pb-4">Gere a planilha para o Excel.</p>
+                            <h3 class="font-bold text-lg mb-1 text-white dark:text-cyan-400">Exportação de Dados</h3>
+                            <p class="text-blue-100 dark:text-gray-400 text-sm mb-6 border-b border-blue-500 dark:border-gray-800 pb-4">Gere a planilha detalhada para o Excel (CSV) com o dia filtrado.</p>
                             
                             <button onclick="window.baixarPlanilha()" class="w-full bg-white text-blue-700 hover:bg-gray-50 dark:bg-cyan-500 dark:hover:bg-cyan-400 dark:text-[#0f111a] font-bold py-4 px-4 rounded-xl text-sm transition-all shadow-md dark:shadow-[0_0_15px_rgba(6,182,212,0.3)] dark:hover:shadow-[0_0_20px_rgba(6,182,212,0.5)] active:scale-95 flex items-center justify-center gap-2">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
                                 Baixar Relatório CSV
                             </button>
                         </div>
-
-                        <!-- Área de Risco -->
-                        <div class="bg-red-50 dark:bg-[#1a151b] rounded-3xl p-6 border border-red-100 dark:border-red-900/30 mt-2 shadow-sm dark:shadow-lg">
-                            <h3 class="font-bold text-red-600 dark:text-red-400 text-sm mb-1 flex items-center gap-2">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd" /></svg>
-                                Área de Risco
-                            </h3>
-                            <p class="text-red-500 dark:text-red-300/60 text-xs mb-5">Apaga todos os registros salvos neste dispositivo.</p>
-                            <button onclick="window.limparTodasAsVendas()" class="w-full bg-white dark:bg-[#161925] text-red-600 dark:text-red-400 border border-red-200 dark:border-red-900/50 hover:bg-red-50 dark:hover:bg-red-900/20 hover:border-red-300 dark:hover:border-red-500/50 font-bold py-3 px-4 rounded-xl text-sm transition-all shadow-sm active:scale-95 flex items-center justify-center gap-2">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
-                                Zerar Sistema
-                            </button>
-                        </div>
                     </div>
-
                 </div>
-
             </div>
         </div>
 
@@ -579,6 +614,7 @@
         const diaLocal = String(dataAtualLocal.getDate()).padStart(2, '0');
         const hojeIso = `${anoLocal}-${mesLocal}-${diaLocal}`;
         document.getElementById('dataFiltro').value = hojeIso;
+        if(document.getElementById('dataFiltroAdmin')) document.getElementById('dataFiltroAdmin').value = hojeIso;
 
         // --- SISTEMA DE THEME (DARK/LIGHT) ---
         // Verifica preferência do sistema ou salva no localStorage
@@ -1099,7 +1135,16 @@
         };
 
         // DASHBOARD LÓGICAS
-        window.mudarDataFiltro = () => { filtrarEAtualizarDashboard(); };
+        window.mudarDataFiltro = (fonte) => { 
+            // Sincroniza o calendário do Dashboard com o calendário do Painel Admin
+            if (fonte === 'admin') {
+                document.getElementById('dataFiltro').value = document.getElementById('dataFiltroAdmin').value;
+            } else {
+                const adminFiltro = document.getElementById('dataFiltroAdmin');
+                if (adminFiltro) adminFiltro.value = document.getElementById('dataFiltro').value;
+            }
+            filtrarEAtualizarDashboard(); 
+        };
 
         function atualizarGrafico() {
             let totalDinheiro = 0;
@@ -1478,6 +1523,38 @@
                     mostrarToast("Sistema zerado.", "bg-gray-800 text-white");
                 }
             );
+        };
+
+        // ==========================================
+        // SISTEMA DE PAINEL ADMIN SECRETO (ATALHO)
+        // ==========================================
+        document.addEventListener('keydown', function(e) {
+            // Verifica se as teclas Ctrl (Windows) ou Meta/Command (Mac/Windows Key) estão pressionadas + A
+            if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'a') {
+                e.preventDefault(); // Evita que o navegador selecione todo o texto da tela
+                window.toggleAdmin();
+            }
+        });
+
+        window.toggleAdmin = () => {
+            const adminPanel = document.getElementById('tela-admin');
+            if (adminPanel.classList.contains('hidden')) {
+                adminPanel.classList.remove('hidden');
+                adminPanel.classList.add('flex');
+                
+                // Força o Chart.js a re-renderizar para pegar o tamanho exato da tela nova (evita bug visual)
+                setTimeout(() => { atualizarGrafico(); }, 50); 
+                
+                mostrarToast("Acesso Administrativo Liberado", "bg-purple-600 text-white");
+            } else {
+                window.fecharAdmin();
+            }
+        };
+
+        window.fecharAdmin = () => {
+            const adminPanel = document.getElementById('tela-admin');
+            adminPanel.classList.add('hidden');
+            adminPanel.classList.remove('flex');
         };
 
         // --- SISTEMA DE EDIÇÃO DE VENDA ---
